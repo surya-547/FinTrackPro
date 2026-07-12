@@ -48,6 +48,7 @@ public class JwtAuthFilter extends OncePerRequestFilter
             username = jwtService.extractUsername(token);
         } catch (Exception e) {
             filterChain.doFilter(request, response);
+            return;
         }
 
         if(username != null && SecurityContextHolder.getContext().getAuthentication() == null){
